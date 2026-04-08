@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Surface Hierarchy */
+  --color-surface: #FAF9F6;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F4F4F0;
+  --color-surface-container: #EDEEEA;
+  --color-surface-container-high: #E7E8E4;
+
+  /* Content Colors */
+  --color-primary: #5F5E5E;
+  --color-secondary: #5C6060;
+  --color-tertiary: #486272;
+  --color-on-background: #2F3430;
+  --color-on-primary: #FFFFFF;
+  --color-secondary-container: #E1E3E3;
+  --color-outline-variant: #C4C7C5;
+
+  /* Typography */
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-background);
+  font-family: var(--font-sans);
+}
+
+/* Prose styles for markdown content */
+.prose {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-on-background);
+  max-width: 65ch;
+}
+
+.prose h1 {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose p {
+  margin-bottom: 1.5rem;
+}
+
+.prose blockquote {
+  font-style: italic;
+  padding-left: 1.5rem;
+  background-color: var(--color-surface-container-low);
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.prose code {
+  background-color: var(--color-surface-container);
+  padding: 0.15rem 0.4rem;
+  font-size: 0.875rem;
+}
+
+.prose pre {
+  background-color: var(--color-surface-container);
+  padding: 1.5rem;
+  overflow-x: auto;
+  margin: 2rem 0;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.prose a {
+  color: var(--color-tertiary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose ul, .prose ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+.prose img {
+  max-width: 100%;
+  margin: 2rem 0;
+}
+
+/* Reading progress bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background-color: var(--color-tertiary);
+  z-index: 100;
+  transition: width 50ms linear;
+}
+
+/* Slow fade transitions per DESIGN.md */
+.fade-in {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transition: none;
+  }
+}
